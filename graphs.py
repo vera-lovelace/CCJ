@@ -357,7 +357,7 @@ def build_scenario_comparison_chart(
         crime_effect: Crime effect multiplier
         calculate_mvpf_func: Function to calculate MVPF (should be helpers.calculate_mvpf_for_dashboard)
     """
-    scenarios = ["baseline", "most conservative", "least conservative"]
+    scenarios = ["baseline", "most conservative"]  # "least conservative" (community spillover) disabled
 
     scenario_labels = {
         "baseline": "Baseline",
@@ -467,7 +467,7 @@ def build_sensitivity_analysis_chart(
     --------
     plotly.graph_objs.Figure
     """
-    scenarios = ["baseline", "most conservative", "least conservative"]
+    scenarios = ["baseline", "most conservative"]  # "least conservative" (community spillover) disabled
     scenario_labels = {
         "baseline": "Baseline",
         "most conservative": "Lower Bound",

@@ -362,7 +362,7 @@ class ParameterEffectsRegistry:
             ],
 
             'gov_crime_prevention': [
-                'fel_rate',  # Felony vs misdemeanor rate affects cost
+                # fel_rate is already applied in the weighted average in _calc_one
                 'n_detainees_mult',  # Scales with detainee population
             ],
         }
