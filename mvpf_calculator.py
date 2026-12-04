@@ -153,7 +153,8 @@ class MVPFCalculator:
 
             # Get felony rate and crime_effect from params
             fel_rate = params.get('fel_rate', 0.7) if params else 0.7
-            crime_effect = params.get('crime_effect', 0) if params else 0
+            # Dashboard passes percentage points (e.g. 14); convert to a rate (0.14)
+            crime_effect = (params.get('crime_effect', 0) if params else 0) / 100
 
             # Weighted average: min × (1 - fel_rate) + max × fel_rate
             # This gives more weight to misdemeanor cost when fel_rate is low
@@ -167,7 +168,8 @@ class MVPFCalculator:
         # SPECIAL CASE: soc_crime_prevention uses weighted average when crime_effect != 0
         elif row_var == 'soc_crime_prevention':
             # Get crime_effect from params
-            crime_effect = params.get('crime_effect', 0) if params else 0
+            # Dashboard passes percentage points (e.g. 14); convert to a rate (0.14)
+            crime_effect = (params.get('crime_effect', 0) if params else 0) / 100
 
             if crime_effect != 0:
                 # Get min (for misdemeanors) and max (for felonies)
@@ -205,9 +207,11 @@ class MVPFCalculator:
             # Standard calculation: use selected_value
             value = float(row['selected_value'])
 
-        # Apply sign (for non-special cases)
-        sign = SIGN_POSITIVE if str(row['sign']).lower() == 'positive' else SIGN_NEGATIVE
-        value = abs(value) * sign
+        # Apply sign (for non-special cases). gov_crime_prevention keeps its own sign so
+        # that a crime decrease (negative crime_effect) lowers government cost.
+        if row_var != 'gov_crime_prevention':
+            sign = SIGN_POSITIVE if str(row['sign']).lower() == 'positive' else SIGN_NEGATIVE
+            value = abs(value) * sign
 
         # Apply CPI adjustment
         year = row['source_dollar_year']
