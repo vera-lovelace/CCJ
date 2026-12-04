@@ -1413,61 +1413,62 @@ app.layout = html.Div(
                                                                         ),
                                                                     ],
                                                                 ),
-                                                                # Jumbotron 3: Least Conservative Scenario
-                                                                html.Button(
-                                                                    id="scenario-btn-least-conservative",
-                                                                    n_clicks=0,
-                                                                    className="jumbotron scenario-card",
-                                                                    style={
-                                                                        "border": f"{{Borders.MEDIUM}} solid {Colors.GRAY_300}",
-                                                                        "cursor": "pointer",
-                                                                    },
-                                                                    children=[
-                                                                        html.Div(
-                                                                            className="jumbotron-icon",
-                                                                            style={
-                                                                                "background": Colors.SUCCESS_LIGHT
-                                                                            },
-                                                                            children=[
-                                                                                html.Span(
-                                                                                    "🚀",
-                                                                                    style={
-                                                                                        "color": Colors.SUCCESS_GREEN
-                                                                                    },
-                                                                                )
-                                                                            ],
-                                                                        ),
-                                                                        html.H4(
-                                                                            content.get(
-                                                                                "scenarios.cards.least_conservative.title",
-                                                                                "Least Conservative (lowest MVPF)",
-                                                                            ),
-                                                                            className="jumbotron-title",
-                                                                            style={
-                                                                                "fontWeight": "700"
-                                                                            },
-                                                                        ),
-                                                                        html.P(
-                                                                            content.get(
-                                                                                "scenarios.cards.least_conservative.value",
-                                                                                "Focus on broad social harms and criminogenic effects",
-                                                                            ),
-                                                                            className="jumbotron-value",
-                                                                            style={
-                                                                                "fontSize": FontSizes.BODY,
-                                                                                "fontWeight": "500",
-                                                                                "color": Colors.SUCCESS_GREEN,
-                                                                            },
-                                                                        ),
-                                                                        html.P(
-                                                                            content.get(
-                                                                                "scenarios.cards.least_conservative.description",
-                                                                                "Choose this if you think detention harms both individuals and communities and may increase crime",
-                                                                            ),
-                                                                            className="jumbotron-description",
-                                                                        ),
-                                                                    ],
-                                                                ),
+                                                                # DISABLED: community spillover scenario commented out pending a better-sourced valuation (see PR). Restore by uncommenting.
+                                                                # # Jumbotron 3: Least Conservative Scenario
+                                                                # html.Button(
+                                                                #     id="scenario-btn-least-conservative",
+                                                                #     n_clicks=0,
+                                                                #     className="jumbotron scenario-card",
+                                                                #     style={
+                                                                #         "border": f"{{Borders.MEDIUM}} solid {Colors.GRAY_300}",
+                                                                #         "cursor": "pointer",
+                                                                #     },
+                                                                #     children=[
+                                                                #         html.Div(
+                                                                #             className="jumbotron-icon",
+                                                                #             style={
+                                                                #                 "background": Colors.SUCCESS_LIGHT
+                                                                #             },
+                                                                #             children=[
+                                                                #                 html.Span(
+                                                                #                     "🚀",
+                                                                #                     style={
+                                                                #                         "color": Colors.SUCCESS_GREEN
+                                                                #                     },
+                                                                #                 )
+                                                                #             ],
+                                                                #         ),
+                                                                #         html.H4(
+                                                                #             content.get(
+                                                                #                 "scenarios.cards.least_conservative.title",
+                                                                #                 "Least Conservative (lowest MVPF)",
+                                                                #             ),
+                                                                #             className="jumbotron-title",
+                                                                #             style={
+                                                                #                 "fontWeight": "700"
+                                                                #             },
+                                                                #         ),
+                                                                #         html.P(
+                                                                #             content.get(
+                                                                #                 "scenarios.cards.least_conservative.value",
+                                                                #                 "Focus on broad social harms and criminogenic effects",
+                                                                #             ),
+                                                                #             className="jumbotron-value",
+                                                                #             style={
+                                                                #                 "fontSize": FontSizes.BODY,
+                                                                #                 "fontWeight": "500",
+                                                                #                 "color": Colors.SUCCESS_GREEN,
+                                                                #             },
+                                                                #         ),
+                                                                #         html.P(
+                                                                #             content.get(
+                                                                #                 "scenarios.cards.least_conservative.description",
+                                                                #                 "Choose this if you think detention harms both individuals and communities and may increase crime",
+                                                                #             ),
+                                                                #             className="jumbotron-description",
+                                                                #         ),
+                                                                #     ],
+                                                                # ),
                                                             ],
                                                         ),
                                                     ],
@@ -4201,43 +4202,44 @@ app.layout = html.Div(
                                                                 ),
                                                             ],
                                                         ),
-                                                        # Least Conservative Scenario
-                                                        html.Div(
-                                                            id="scenario-least-conservative",
-                                                            className="jumbotron",
-                                                            style={
-                                                                "background": "white",
-                                                                "padding": Spacing.XL,
-                                                                "borderRadius": "8px",
-                                                                "borderLeft": f"{{Borders.EXTRA_THICK}} solid {Colors.SUCCESS_GREEN}",
-                                                            },
-                                                            children=[
-                                                                html.H4(
-                                                                    content.get(
-                                                                        "scenarios_explained.least_conservative.title",
-                                                                        "Least Conservative Scenario",
-                                                                    ),
-                                                                    style={
-                                                                        "fontSize": FontSizes.H5,
-                                                                        "fontWeight": "600",
-                                                                        "color": Colors.SUCCESS_GREEN,
-                                                                        "margin": f"0 0 {Spacing.MD} 0",
-                                                                    },
-                                                                ),
-                                                                html.P(
-                                                                    content.get(
-                                                                        "scenarios_explained.least_conservative.description",
-                                                                        "Includes broad social harms to communities and families, plus criminogenic effects of detention.",
-                                                                    ),
-                                                                    style={
-                                                                        "fontSize": FontSizes.BODY,
-                                                                        "color": Colors.GRAY_900,
-                                                                        "lineHeight": LineHeights.RELAXED,
-                                                                        "margin": "0",
-                                                                    },
-                                                                ),
-                                                            ],
-                                                        ),
+                                                        # DISABLED: community spillover scenario commented out pending a better-sourced valuation (see PR). Restore by uncommenting.
+                                                        # # Least Conservative Scenario
+                                                        # html.Div(
+                                                        #     id="scenario-least-conservative",
+                                                        #     className="jumbotron",
+                                                        #     style={
+                                                        #         "background": "white",
+                                                        #         "padding": Spacing.XL,
+                                                        #         "borderRadius": "8px",
+                                                        #         "borderLeft": f"{{Borders.EXTRA_THICK}} solid {Colors.SUCCESS_GREEN}",
+                                                        #     },
+                                                        #     children=[
+                                                        #         html.H4(
+                                                        #             content.get(
+                                                        #                 "scenarios_explained.least_conservative.title",
+                                                        #                 "Least Conservative Scenario",
+                                                        #             ),
+                                                        #             style={
+                                                        #                 "fontSize": FontSizes.H5,
+                                                        #                 "fontWeight": "600",
+                                                        #                 "color": Colors.SUCCESS_GREEN,
+                                                        #                 "margin": f"0 0 {Spacing.MD} 0",
+                                                        #             },
+                                                        #         ),
+                                                        #         html.P(
+                                                        #             content.get(
+                                                        #                 "scenarios_explained.least_conservative.description",
+                                                        #                 "Includes broad social harms to communities and families, plus criminogenic effects of detention.",
+                                                        #             ),
+                                                        #             style={
+                                                        #                 "fontSize": FontSizes.BODY,
+                                                        #                 "color": Colors.GRAY_900,
+                                                        #                 "lineHeight": LineHeights.RELAXED,
+                                                        #                 "margin": "0",
+                                                        #             },
+                                                        #         ),
+                                                        #     ],
+                                                        # ),
                                                     ],
                                                 ),
                                             ],
@@ -6466,16 +6468,16 @@ def register_callbacks(app):
             Output("scenario-selector", "data"),
             Output("scenario-btn-baseline", "style"),
             Output("scenario-btn-most-conservative", "style"),
-            Output("scenario-btn-least-conservative", "style"),
+            # Output("scenario-btn-least-conservative", "style"),  # community scenario disabled
         ],
         [
             Input("scenario-btn-baseline", "n_clicks"),
             Input("scenario-btn-most-conservative", "n_clicks"),
-            Input("scenario-btn-least-conservative", "n_clicks"),
+            # Input("scenario-btn-least-conservative", "n_clicks"),  # community scenario disabled
         ],
         prevent_initial_call=True,
     )
-    def update_scenario_selection(baseline_clicks, conservative_clicks, least_clicks):
+    def update_scenario_selection(baseline_clicks, conservative_clicks):  # least_clicks removed: community scenario disabled
         """Handle scenario button clicks and update styling."""
         ctx = dash.callback_context
 
@@ -6488,7 +6490,7 @@ def register_callbacks(app):
         scenario_map = {
             "scenario-btn-baseline": "baseline",
             "scenario-btn-most-conservative": "most conservative",
-            "scenario-btn-least-conservative": "least conservative",
+            # "scenario-btn-least-conservative": "least conservative",  # community scenario disabled
         }
         selected_scenario = scenario_map.get(button_id, "baseline")
 
@@ -6503,13 +6505,14 @@ def register_callbacks(app):
             if button_id == "scenario-btn-most-conservative"
             else {"border": f"{{Borders.MEDIUM}} solid {Colors.GRAY_300}", "cursor": "pointer"}
         )
-        least_style = (
-            {"border": f"{{Borders.THICK}} solid {Colors.SUCCESS_GREEN}", "cursor": "pointer"}
-            if button_id == "scenario-btn-least-conservative"
-            else {"border": f"{{Borders.MEDIUM}} solid {Colors.GRAY_300}", "cursor": "pointer"}
-        )
+        # Community scenario disabled; restore least_style and its return value with the button
+        # least_style = (
+        #     {"border": f"{{Borders.THICK}} solid {Colors.SUCCESS_GREEN}", "cursor": "pointer"}
+        #     if button_id == "scenario-btn-least-conservative"
+        #     else {"border": f"{{Borders.MEDIUM}} solid {Colors.GRAY_300}", "cursor": "pointer"}
+        # )
 
-        return selected_scenario, baseline_style, conservative_style, least_style
+        return selected_scenario, baseline_style, conservative_style
 
     # -------------------------------------------------------------------------
     # Slider Value Display Update Callbacks
@@ -7062,7 +7065,7 @@ def register_callbacks(app):
         # Section 3: Scenario Comparisons
         writer.writerow(["SCENARIO COMPARISONS"])
         writer.writerow(["Scenario", "MVPF"])
-        for test_scenario in ["baseline", "most conservative", "least conservative"]:
+        for test_scenario in ["baseline", "most conservative"]:  # "least conservative" (community) disabled
             test_result = calculator.calculate(test_scenario, params)
             writer.writerow([test_scenario.title(), f"{test_result['mvpf']:.4f}"])
 
