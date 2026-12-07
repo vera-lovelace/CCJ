@@ -214,7 +214,7 @@
     "AOTC_joint_phaseout_begin": "Education tax credit for college expenses with income-based phase-out for joint filers."
   },
   "scenario_descriptions": {
-    "baseline": "values detainee harm using standard willingness-to-pay estimates from the criminal justice literature",
+    "baseline": "values detainee harm using the Relative Harm Valuation (RHV) scale from Stevenson and Mayson (2022)",
     "most_conservative": "uses the lower bound of detainee harm estimates, providing the most conservative assessment of costs",
     "least_conservative": "includes spillover effects on detainee families and communities, capturing broader social costs"
   },
